@@ -1,0 +1,639 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atelier GLPI 10</title><style>
+:root{--nav:#1e293b;--blue:#2563eb;--canvas:#f8fafc;--line:#e2e8f0;--ink:#0f172a;--mute:#475569;--new:#3b82f6;--run:#f59e0b;--solved:#10b981;--high:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #0284c7;outline-offset:2px}h1,h2,h3{color:var(--nav);line-height:1.2}h1{margin:0;font-size:clamp(22px,3vw,32px)}h2{font-size:17px;margin:0}p{margin:0 0 11px}.muted,small{color:var(--mute)}
+#shell{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:100vh}#shell.mini{grid-template-columns:60px minmax(0,1fr)}aside{height:100vh;position:sticky;top:0;overflow:auto;background:var(--nav);color:#e2e8f0;padding:17px 11px}.brand{display:flex;align-items:center;gap:10px;padding:0 3px 16px;margin:0 0 13px;border-bottom:1px solid #475569}.brand b{font-size:17px;color:white}.brand small{color:#cbd5e1}.mark,.avatar{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:7px;background:var(--blue);color:white;font-weight:800}.avatar{border-radius:50%;background:#dbeafe;color:#1e40af}.group{color:#cbd5e1;font-size:11px;font-weight:700;padding:9px 8px 3px}nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;text-align:start;color:#e2e8f0;background:none;border-radius:7px;padding:9px 8px}nav button:hover{background:#334155}nav button[aria-current]{background:#1d4ed8;color:white}nav svg{flex:none}.mini .label,.mini .group{display:none}.mini nav button{justify-content:center}.workspace{min-width:0}
+header,.context{background:white;border-bottom:1px solid var(--line);padding:10px clamp(12px,2.7vw,31px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.top,.controls,.actions,.toolbar,.heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.top{flex:1;min-width:210px}.profile{display:flex;gap:7px;align-items:center}.profile b,.profile small{display:block;line-height:1.22;white-space:nowrap}.context{font-size:12px;color:var(--mute)}.context b{color:var(--nav)}.search{position:relative;flex:1;max-width:360px}.search input{width:100%;background:var(--canvas)}#results{position:absolute;inset-inline:0;top:100%;z-index:4;border:1px solid var(--line);border-radius:7px;background:white;box-shadow:0 6px 20px #0f172a23}#results button{display:block;width:100%;border:none;background:white;text-align:start;padding:8px;color:var(--ink)}#results button:hover{background:#eff6ff}#results p{padding:6px}
+main{max-width:1600px;margin:auto;padding:22px clamp(12px,2.7vw,31px) 36px}.heading{justify-content:space-between;margin-bottom:17px}.heading p{margin:4px 0;color:var(--mute)}.btn{padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;background:white;color:var(--nav);font-weight:650}.btn:hover{background:#eff6ff}.primary{color:white;background:var(--blue);border-color:var(--blue)}.primary:hover{background:#1d4ed8}.icon{display:inline-flex;height:36px;align-items:center;justify-content:center}.link{background:none;border:0;padding:0;color:#1d4ed8;font-weight:650;text-decoration:underline;text-align:start}
+.panel,.kpi{border:1px solid var(--line);border-radius:9px;background:white;box-shadow:0 1px 3px #0f172a0b;min-width:0}.panel-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:7px}.cards,.charts{display:grid;gap:12px;margin-bottom:16px}.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.kpi{padding:12px 15px;border-top:3px solid var(--blue)}.kpi:nth-child(2){border-top-color:var(--new)}.kpi:nth-child(3){border-top-color:var(--run)}.kpi:nth-child(4){border-top-color:var(--solved)}.kpi small,.kpi strong{display:block}.kpi strong{font-size:29px;line-height:1.2}.charts{grid-template-columns:1.15fr 1fr}.chart{padding:15px;min-height:155px}.bar{display:grid;grid-template-columns:minmax(58px,1fr) 2fr 22px;align-items:center;gap:8px;margin-bottom:6px;font-size:12px}.track{height:10px;background:#f1f5f9;border-radius:5px}.track i{display:block;height:100%;border-radius:5px}.donut-area{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.donut{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;position:relative}.donut:after{content:"";width:70px;height:70px;background:white;border-radius:50%;position:absolute}.donut b{z-index:1;font-size:23px}.legend{list-style:none;padding:0;margin:0;font-size:12px;min-width:105px}.legend li{display:flex;align-items:center;gap:5px}.legend b{margin-inline-start:auto}.dot,.pill:before{display:inline-block;content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,#64748b);flex:none}.case{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 15px;border:1px solid #bfdbfe;border-radius:9px;background:#eff6ff;margin-bottom:16px}.case p{margin:2px 0}
+.table{overflow:auto}table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:start;white-space:nowrap;font-size:13px}th{background:#f1f5f9;color:#334155}tr:last-child td{border-bottom:0}.empty{text-align:center;color:var(--mute);padding:18px}.toolbar{padding:10px 12px;border-bottom:1px solid var(--line)}.toolbar small{margin-inline-start:auto}input,select,textarea{max-width:100%;min-width:0;color:var(--ink);background:white;border:1px solid #cbd5e1;border-radius:7px;padding:7px 8px}.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:15px;font-size:12px;font-weight:650;background:#f1f5f9;color:#334155}.pill.new,.pill.normal{background:#dbeafe;color:#1e40af;--dot:var(--new)}.pill.progress,.pill.pending,.pill.maintenance{background:#fef3c7;color:#78350f;--dot:var(--run)}.pill.solved,.pill.active{background:#d1fae5;color:#065f46;--dot:var(--solved)}.pill.high,.pill.critical{background:#fee2e2;color:#991b1b;--dot:var(--high)}
+dialog{width:min(640px,calc(100% - 22px));max-height:87dvh;border:1px solid var(--line);border-radius:10px;padding:0;color:var(--ink)}dialog::backdrop{background:#0f172a80}.body{padding:14px 17px}.fields,.spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fields label{display:grid;gap:4px;font-weight:650}.wide{grid-column:1/-1}.spec{margin:0}.spec div,.log{border:1px solid var(--line);border-radius:6px;padding:7px 9px}.spec dt,.log small{color:var(--mute);font-size:12px}.spec dd{margin:1px 0 0;font-weight:650}.log{background:#f1f5f9;margin-bottom:7px;overflow-wrap:anywhere;white-space:pre-wrap}.log small{display:block}.body .actions{margin-top:12px}textarea{min-height:70px}.notice{padding:7px 10px;background:#dbeafe;color:#1e3a8a;border-radius:6px}.notice:empty{display:none}footer{border-top:1px solid var(--line);color:var(--mute);padding:12px 28px;font-size:12px}[dir=rtl]{font-family:Tahoma,Arial,sans-serif}
+@media(max-width:1050px){#shell{grid-template-columns:175px minmax(0,1fr)}.profile .profiletext{display:none}}@media(max-width:680px){#shell{grid-template-columns:1fr}#shell.mini{grid-template-columns:48px minmax(0,1fr)}aside:not(.sticky){height:auto;position:static}.mini aside{height:100vh;position:sticky;top:0;padding:9px 6px}#shell:not(.mini) nav{display:grid;grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.charts,.fields,.spec{grid-template-columns:1fr}.top{min-width:0;width:100%}.search{min-width:0}.controls{gap:6px}.kpi{padding:9px}}
+.report-help{padding-inline-start:34px;padding-inline-end:16px}.report-help li{margin:10px 0}.profile select{font-size:12px}.profile label{display:grid;gap:3px}.profile #profile-name{font-size:12px}.mini nav{padding-bottom:14px}nav details{margin:4px 0}nav summary{cursor:pointer;padding:6px 8px;color:#e2e8f0;font-weight:700}.mini nav details>summary{padding:5px;font-size:11px}.mini nav details>summary span{display:none}</style><body><div id="shell"><aside><div class="brand"><span class="mark">G</span><div class="label"><b>Atelier ITSM</b><br><small>GLPI 10</small></div></div><nav id="nav"></nav></aside><div class="workspace"><div id="top"></div><main><p id="notice" class="notice" role="status"></p><div id="view"></div></main><footer id="footer"></footer></div></div><dialog id="dialog" aria-labelledby="modal-title"></dialog><script>
+'use strict';
+const labels=`Accueil|Home|الرئيسية
+Parc|Assets|الأصول
+Ordinateurs|Computers|الحواسيب
+Assistance|Helpdesk|الدعم الفني
+Tickets|Tickets|التذاكر
+Gestion|Management|التسيير
+Contrats|Contracts|العقود
+Licences|Licenses|التراخيص
+Administration|Administration|الإدارة
+Profils|Profiles|الأدوار
+Outils|Tools|الأدوات
+Rapports|Reports|التقارير
+Réduire ou développer le menu|Collapse or expand menu|طي القائمة أو توسيعها
+Recherche globale|Global search|البحث الشامل
+Langue|Language|اللغة
+Entité|Entity|الكيان
+Entité racine|Root Entity|الكيان الرئيسي
+Entité racine › ISTA Casablanca|Root Entity › ISTA Casablanca|الكيان الرئيسي ‹ ISTA الدار البيضاء
+Réinitialiser la démo|Reset Demo Data|إعادة ضبط المحاكاة
+Restaurer les données de démonstration ?|Restore the sample data?|هل تريد استعادة البيانات التجريبية؟
+Données restaurées.|Demo data restored.|تمت استعادة البيانات.
+Stockage indisponible. Les changements restent dans cet onglet.|Storage unavailable. Changes remain in this tab.|التخزين غير متاح. تبقى التغييرات في علامة التبويب هذه.
+Données fictives|Sample data|بيانات تجريبية
+Documentation GLPI|GLPI documentation|وثائق GLPI
+Tableau de bord|Dashboard|لوحة المعلومات
+État du parc et activité du centre de services.|Asset inventory and service desk activity.|حالة الأصول ونشاط مركز الخدمات.
+Total des actifs|Total Assets|إجمالي الأصول
+Tickets ouverts|Open Tickets|التذاكر المفتوحة
+En attente|Pending|قيد الانتظار
+Résolus|Solved|المحلولة
+Nouveau|New|جديدة
+En cours|In progress|قيد المعالجة
+Résolu|Solved|تم الحل
+Clos|Closed|مغلقة
+En service|In service|في الخدمة
+En maintenance|Under maintenance|قيد الصيانة
+En stock|In stock|في المخزون
+Basse|Low|منخفضة
+Moyenne|Medium|متوسطة
+Haute|High|عالية
+Critique|Critical|حرجة
+Réseau|Network|الشبكة
+Logiciel|Software|البرمجيات
+Matériel|Hardware|الأجهزة
+Compte et accès|Accounts and access|الحسابات والوصول
+Tickets par statut|Tickets by status|التذاكر حسب الحالة
+Tickets par catégorie|Tickets by category|التذاكر حسب الفئة
+Tickets récents|Recent tickets|أحدث التذاكر
+Voir tous les tickets|Browse all tickets|عرض جميع التذاكر
+Cas pratique · Panne réseau en Comptabilité|Demo case · Accounting network outage|حالة عملية · انقطاع الشبكة في المحاسبة
+Consultez PC-COMPTA-04, puis créez et résolvez son ticket.|Inspect PC-COMPTA-04, then create and resolve its ticket.|افتح بطاقة PC-COMPTA-04 ثم أنشئ التذكرة وعالجها.
+Ouvrir PC-COMPTA-04|View PC-COMPTA-04|عرض PC-COMPTA-04
+Les graphiques reflètent le statut actuel des tickets.|Charts reflect the current ticket status.|تعرض الرسوم الحالة الحالية للتذاكر.
+Inventaire des postes et serveurs.|Workstation and server inventory.|جرد الحواسيب والخوادم.
+Rechercher un ordinateur|Search computers|البحث عن حاسوب
+Rechercher un ticket|Search tickets|البحث عن تذكرة
+Tous les statuts|All statuses|جميع الحالات
+Tous les systèmes|All operating systems|جميع أنظمة التشغيل
+Nom d’hôte|Hostname|اسم المضيف
+Système|Operating system|نظام التشغيل
+Processeur|CPU|المعالج
+Mémoire|RAM|الذاكرة
+N° de série|Serial number|الرقم التسلسلي
+Statut|Status|الحالة
+Dernier inventaire|Last inventory|آخر جرد
+Composants|Components|المكونات
+Stockage|Storage|التخزين
+Service|Department|القسم
+Carte réseau|Network adapter|بطاقة الشبكة
+Tickets liés|Linked tickets|التذاكر المرتبطة
+Contrat associé|Linked contract|العقد المرتبط
+Créer un ticket lié|Create linked ticket|إنشاء تذكرة مرتبطة
+Aucun|None|لا يوجد
+Aucun résultat|No results|لا توجد نتائج
+résultat(s)|result(s)|نتيجة
+Fermer|Close|إغلاق
+Créez, attribuez et résolvez les tickets.|Create, assign and resolve tickets.|أنشئ التذاكر وأسندها وحلّها.
+Nouveau ticket|New ticket|تذكرة جديدة
+Titre|Title|العنوان
+Catégorie|Category|الفئة
+Urgence|Urgency|الاستعجال
+Demandeur|Requester|مقدم الطلب
+Technicien|Technician|التقني
+Actif lié|Linked asset|الأصل المرتبط
+Description|Description|الوصف
+Enregistrer|Save|حفظ
+Annuler|Cancel|إلغاء
+Mis à jour|Updated|آخر تحديث
+Ticket créé.|Ticket created.|تم إنشاء التذكرة.
+Ticket mis à jour.|Ticket updated.|تم تحديث التذكرة.
+Non attribué|Unassigned|غير مسند
+Suivi technicien|Technician follow-up|متابعة التقني
+Ajouter le suivi|Add follow-up|إضافة متابعة
+Suivi ajouté.|Follow-up added.|تمت إضافة المتابعة.
+Aucun suivi enregistré.|No follow-ups recorded.|لا توجد متابعات مسجلة.
+Renseignez le titre et le demandeur.|Enter a title and requester.|أدخل عنواناً ومقدم الطلب.
+Saisissez un suivi.|Enter a follow-up.|أدخل متابعة.
+Aucune description.|No description.|لا يوجد وصف.
+Fournisseur|Supplier|المورد
+Couverture|Coverage|التغطية
+Échéance|Expiry|تاريخ الانتهاء
+Produit|Product|المنتج
+Achetées|Purchased|المشتراة
+Utilisées|Used|المستخدمة
+Droits|Permissions|الصلاحيات
+Profil|Profile|الدور
+Couverture de maintenance et de garantie.|Maintenance and warranty coverage.|تغطية الصيانة والضمان.
+Licences acquises et utilisées.|Purchased and used software licenses.|التراخيص المشتراة والمستخدمة.
+Droits des profils GLPI.|GLPI profile permissions.|صلاحيات أدوار GLPI.
+Accès complet à l’administration et à la configuration.|Full administration and configuration access.|وصول كامل إلى الإدارة والإعدادات.
+Consulter le parc et traiter les tickets attribués.|View assets and handle assigned tickets.|عرض الأصول ومعالجة التذاكر المسندة.
+Créer et suivre ses propres tickets.|Create and track own tickets.|إنشاء التذاكر الشخصية ومتابعتها.
+Garantie constructeur et intervention sur site|Manufacturer warranty and on-site service|ضمان المصنع والتدخل في الموقع
+Maintenance des équipements réseau|Network equipment maintenance|صيانة معدات الشبكة
+Assistance serveur et pièces de rechange|Server support and replacement parts|دعم الخوادم وقطع الغيار
+Comptabilité|Accounting|المحاسبة
+Support informatique|IT support|الدعم المعلوماتي
+Secrétariat|Secretariat|السكرتارية
+Salle réseau|Network lab|مختبر الشبكة
+Pédagogie|Teaching|التعليم
+Wi-Fi instable en salle réseau|Unstable Wi-Fi in the network lab|اتصال Wi-Fi غير مستقر في مختبر الشبكة
+Accès au dossier partagé Comptabilité|Access to the Accounting shared folder|الوصول إلى مجلد المحاسبة المشترك
+Remplacement du SSD de PC-ADM-02|Replace the SSD in PC-ADM-02|استبدال قرص SSD في PC-ADM-02
+Installation du lecteur PDF|Install a PDF reader|تثبيت قارئ PDF
+Compte de session verrouillé|Locked sign-in account|حساب تسجيل الدخول مقفل
+Écran externe non détecté|External monitor not detected|الشاشة الخارجية غير مكتشفة
+Perte de connexion au serveur de fichiers|File server connection lost|انقطاع الاتصال بخادم الملفات
+Panne réseau du poste PC-COMPTA-04|Network outage on PC-COMPTA-04|انقطاع الشبكة في PC-COMPTA-04
+Le poste n’accède plus à l’application comptable. Vérifier le lien Ethernet.|The workstation cannot reach the accounting application. Check the Ethernet link.|لا يتصل الحاسوب بالتطبيق المحاسبي. افحص اتصال Ethernet.
+Contrôle effectué, service rétabli.|Checks complete and service restored.|اكتمل الفحص واستعيدت الخدمة.`;
+const translations=new Map(labels.split('\n').map(line=>{const parts=line.split('|');return [parts[0],parts]}));
+const statuses={new:'Nouveau',progress:'En cours',pending:'En attente',solved:'Résolu',closed:'Clos'};
+const urgency={low:'Basse',normal:'Moyenne',high:'Haute',critical:'Critique'};
+const condition={active:'En service',maintenance:'En maintenance',stock:'En stock'};
+const cats=['Réseau','Logiciel','Matériel','Compte et accès'];
+const techs=['ILYASS SLIMANI','MAMOUR NASROALLAH','ILYASS SLIMANI'];
+const users=['Salma Bennani','Nadia Aït Lahcen','Hamza Berrada','Imane El Fassi','Omar Chraïbi','Khadija Alaoui'];
+const assets=[
+['PC-COMPTA-04','Windows 11 Pro','Core i5-12500',16,'DL-CPT-04-9R2K','active','Comptabilité','09:13','512 GB SSD','Intel I219-LM',0],
+['PC-COMPTA-02','Windows 11 Pro','Core i5-10500',16,'DL-CPT-02-7F8J','active','Comptabilité','08:57','256 GB SSD','Intel I219-LM',0],
+['PC-ADM-02','Windows 11 Pro','Core i5-11400',16,'HP-ADM-02-16QV','maintenance','Administration','08:42','512 GB SSD','Realtek GbE',null],
+['PC-SEC-01','Windows 11 Pro','Core i3-12100',8,'LN-SEC-01-84NM','active','Secrétariat','09:25','256 GB SSD','Intel I219-V',null],
+['PC-SEC-03','Windows 11 Pro','Core i5-12400',16,'LN-SEC-03-55GA','active','Secrétariat','09:21','512 GB SSD','Intel I219-V',null],
+['PC-LAB-11','Ubuntu 24.04 LTS','Ryzen 5 5600G',16,'LN-LAB-11-71UX','active','Salle réseau','10:09','512 GB SSD','Realtek 2.5GbE',1],
+['PC-LAB-12','Ubuntu 24.04 LTS','Ryzen 5 5600G',16,'LN-LAB-12-71UZ','active','Salle réseau','10:12','512 GB SSD','Realtek 2.5GbE',1],
+['LT-PEDA-08','Windows 11 Pro','Core i5-1335U',16,'DL-PED-08-3PL8','active','Pédagogie','08:46','512 GB SSD','Intel Wi-Fi 6 AX201',0],
+['LT-IT-03','Windows 11 Pro','Core i7-1365U',32,'DL-SUP-03-77NZ','active','Support informatique','08:58','1 TB SSD','Intel Wi-Fi 6E AX211',0],
+['PC-RES-01','Windows 11 Pro','Core i5-12500',16,'DL-RES-01-52XX','stock','Support informatique','07:31','512 GB SSD','Intel I219-LM',0],
+['SRV-FIC-01','Windows Server 2022','Xeon E-2334',32,'HP-SRV-01-45FR','active','Salle réseau','07:22','2 × 2 TB RAID 1','Intel I350',2],
+['SRV-GLPI-01','Debian 12','Xeon E-2356G',32,'HP-SRV-04-67JL','active','Support informatique','07:29','2 × 1 TB RAID 1','Intel I350',2],
+['SRV-RACINE-01','Debian 12','Xeon Silver 4310',64,'HP-ROOT-01-19AC','active','Support informatique','07:18','2 × 4 TB RAID 1','Intel X550',2]
+].map(([host,os,cpu,ram,serial,status,dept,last,disk,nic,contract])=>({host,os,cpu,ram,serial,status,dept,last:'2026-12-02T'+last+':00',disk,nic,contract,entity:host.includes('RACINE')?'root':'ista'}));
+const contracts=[['Dell ProSupport','Dell Technologies Maroc','Garantie constructeur et intervention sur site','2027-09-30'],['Réseau Campus','Datacomm Maroc','Maintenance des équipements réseau','2027-06-30'],['HPE Foundation Care','Hewlett Packard Enterprise','Assistance serveur et pièces de rechange','2028-01-15']];
+const seed=()=>[
+['Wi-Fi instable en salle réseau',0,'high','progress',2,0,'PC-LAB-11'],
+['Accès au dossier partagé Comptabilité',3,'normal','pending',0,1,'PC-COMPTA-02'],
+['Remplacement du SSD de PC-ADM-02',2,'high','new',4,-1,'PC-ADM-02'],
+['Installation du lecteur PDF',1,'low','solved',1,2,'PC-SEC-01'],
+['Compte de session verrouillé',3,'normal','solved',3,1,'LT-PEDA-08'],
+['Écran externe non détecté',2,'normal','closed',5,0,'PC-SEC-03'],
+['Perte de connexion au serveur de fichiers',0,'critical','progress',2,0,'SRV-FIC-01']
+].map(([title,category,urg,status,person,tech,asset],i)=>({id:147-i,title,category:cats[category],urg,status,person:users[person],tech:techs[tech]||'',asset,description:'',demo:true,updated:'2026-12-02T09:'+String(51-i*5)+':00',notes:status==='solved'?[{body:'Contrôle effectué, service rétabli.',who:techs[tech],demo:true,when:'2026-12-02T09:12:00'}]:[]}));
+const caseSubject='Panne réseau du poste PC-COMPTA-04',caseDescription='Le poste n’accède plus à l’application comptable. Vérifier le lien Ethernet.';
+
+const ticketDetails={
+147:['Le Wi-Fi de la salle réseau se déconnecte pendant les travaux pratiques. Les postes câblés restent joignables. Affectation au support réseau.','Point d’accès AP-LAB-02 identifié. Vérification du port PoE et du journal des connexions en cours.'],
+146:['Salma peut ouvrir l’application comptable mais reçoit « accès refusé » sur le dossier partagé. La demande concerne le poste PC-COMPTA-02.','Droits actuels vérifiés. En attente de validation de l’accès par le responsable Comptabilité.'],
+145:['PC-ADM-02 démarre lentement et l’outil de diagnostic signale une dégradation du SSD. Sauvegarde préalable demandée.','Diagnostic initial enregistré. Le support doit planifier le remplacement du SSD et contrôler la sauvegarde.'],
+144:['Le poste PC-SEC-01 doit ouvrir les dossiers reçus au format PDF. Le Secrétariat demande un lecteur.','Adobe Acrobat Reader installé. Ouverture et impression d’un document PDF de test validées.'],
+143:['Le compte de session est verrouillé après plusieurs tentatives. Le demandeur ne peut plus ouvrir sa session.','Identité vérifiée. Compte déverrouillé et ouverture de session confirmée par le demandeur.'],
+142:['L’écran externe HP du poste PC-SEC-03 ne reçoit plus de signal alors que le poste démarre normalement.','Câble DisplayPort reconnecté. Affichage vérifié et clôture confirmée par le Secrétariat.'],
+141:['Des utilisateurs perdent l’accès au serveur de fichiers sur le VLAN 40. L’application GLPI reste disponible.','Priorité critique confirmée. Vérification du lien côté serveur et du port sur SW-SRV-01 en cours.'],
+140:['Le moniteur Dell du poste PC-COMPTA-04 restait noir après une sortie de veille. Le réseau fonctionnait pendant cet incident.','Câble DisplayPort remplacé et retour de veille testé. Salma Bennani a validé le fonctionnement de l’écran.']
+};
+function seedTickets(){
+ const archive={id:140,title:'Écran du poste PC-COMPTA-04 après veille',category:'Matériel',urg:'normal',status:'closed',person:'Salma Bennani',tech:'MAMOUR NASROALLAH',asset:'PC-COMPTA-04',description:'',updated:'2026-11-30T15:24:00',notes:[]};
+ return [...seed(),archive].map(o=>({...o,description:ticketDetails[o.id][0],notes:[{who:o.tech||'ILYASS SLIMANI',when:o.updated,body:ticketDetails[o.id][1]}]}));
+}
+function populateTickets(existing){
+ const defaults=seedTickets();
+ for(const model of defaults){
+  const o=existing.find(x=>x.id===model.id);
+  if(!o){existing.push(model);continue}
+  if(o.title!==model.title)continue;
+  if(!o.description?.trim())o.description=model.description;
+  if(!o.notes?.length||o.notes.every(note=>note.demo))o.notes=model.notes;
+ }
+ return existing;
+}
+
+const $=s=>document.querySelector(s);
+const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const key='glpi-enterprise-tickets-v1', langKey='glpi-enterprise-language';
+const state={role:'admin',reportCategory:'',lang:read(langKey,'fr'),page:'Accueil',entity:'ista',mini:matchMedia('(max-width:680px)').matches,query:'',status:'',os:'',search:'',ticket:null,notice:''};
+if(!['fr','en','ar'].includes(state.lang))state.lang='fr';
+let tickets=populateTickets(read(key,seedTickets()));
+const legacyNames={'Youssef El Mansouri':'ILYASS SLIMANI','Sara Benjelloun':'MAMOUR NASROALLAH','Ilyass Slimani':'ILYASS SLIMANI'};for(const o of tickets){o.tech=legacyNames[o.tech]||o.tech;for(const n of o.notes)n.who=legacyNames[n.who]||n.who;}
+const visibleAssets=()=>assets.filter(a=>state.entity==='root'||a.entity==='ista');
+const visibleTickets=()=>tickets.filter(o=>(state.role!=='self'||o.person===users[0])&&(state.entity==='root'||!o.asset||assets.find(a=>a.host===o.asset)?.entity!=='root'));
+const t=k=>translations.get(k)?.[['fr','en','ar'].indexOf(state.lang)]??k??'', tr=k=>escapeHTML(t(k)), e=escapeHTML;
+const titled=o=>o.demo?t(o.title):o.title;
+const now=()=>new Date().toISOString();
+const date=value=>new Intl.DateTimeFormat(state.lang==='ar'?'ar-MA':state.lang==='en'?'en-GB':'fr-MA',{dateStyle:'short',...(value.includes('T')?{timeStyle:'short'}:{})}).format(new Date(value));
+const pill=(k,options)=>'<span class="pill '+e(k)+'">'+tr(options[k])+'</span>';
+const opt=(value,label,selected)=>'<option value="'+e(value)+'"'+(selected===value?' selected':'')+'>'+e(label)+'</option>';
+const opts=(obj,selected)=>Object.entries(obj).map(([k,v])=>opt(k,t(v),selected)).join('');
+const btn=(action,label,value='',primary=false)=>'<button type="button" class="btn'+(primary?' primary':'')+'" data-action="'+action+'" data-value="'+e(value)+'">'+tr(label)+'</button>';
+const link=(action,title,value)=>'<button type="button" class="link" data-action="'+action+'" data-value="'+e(value)+'">'+e(title)+'</button>';
+const iconPaths={menu:'M4 6h16M4 12h16M4 18h16',home:'m3 10 9-7 9 7v10H3zM9 20v-6h6v6',pc:'M3 4h18v13H3zM8 21h8m-4-4v4',ticket:'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM13 8v2m0 2v2m0 2v1',file:'M5 3h10l4 4v14H5zM9 12h6m-6 4h6',shield:'M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10z',chart:'M4 4v16h16M8 16v-4m4 4V8m4 8v-6'};
+const icon=k=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+iconPaths[k]+'"/></svg>';
+const pages=[['Accueil','','home'],['Ordinateurs','Parc','pc'],['Tickets','Assistance','ticket'],['Contrats','Gestion','file'],['Licences','Gestion','file'],['Profils','Administration','shield'],['Rapports','Outils','chart']];
+const modal=$('#dialog'),view=$('#view');
+function renderShell(){
+ document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';
+ $('#shell').classList.toggle('mini',state.mini);
+ $('#nav').innerHTML=renderMenus();
+ const group=pages.find(([p])=>p===state.page)[1];
+ $('#top').innerHTML='<header><div class="top"><button type="button" class="btn icon" data-action="menu" aria-controls="nav" aria-expanded="'+!state.mini+'" aria-label="'+tr('Réduire ou développer le menu')+'" title="'+tr('Réduire ou développer le menu')+'">'+icon('menu')+'</button><div class="search"><input id="global" type="search" placeholder="'+tr('Recherche globale')+'" aria-label="'+tr('Recherche globale')+'" value="'+e(state.search)+'" autocomplete="off"><div id="results" hidden></div></div></div><div class="controls">'+btn('reset','Réinitialiser la démo')+'<select id="language" aria-label="'+tr('Langue')+'">'+[['fr','FR'],['en','EN'],['ar','العربية']].map(([v,l])=>opt(v,l,state.lang)).join('')+'</select><div class="profile"><span class="avatar" aria-hidden="true">'+(state.role==='self'?'SB':'IS')+'</span><label><b id="profile-name">'+e(state.role==='self'?users[0]:'ILYASS SLIMANI')+'</b><select id="profile" aria-label="'+tr('Changer de profil')+'">'+opts(roleLabels,state.role)+'</select></label></div></div></header><div class="context"><div>'+tr('Accueil')+(group?' / '+tr(group)+' / <b>'+tr(state.page)+'</b>':'')+'</div><label>'+tr('Entité')+' <select id="entity">'+opt('ista',t('Entité racine › ISTA Casablanca'),state.entity)+opt('root',t('Entité racine'),state.entity)+'</select></label></div>';
+ $('#footer').innerHTML='ILYASS SLIMANI &amp; MAMOUR NASROALLAH · '+tr('Données fictives')+' · <a href="https://help.glpi-project.org/documentation" target="_blank" rel="noopener">'+tr('Documentation GLPI')+'</a>';
+}
+function setNotice(keyValue){state.notice=keyValue;$('#notice').textContent=t(keyValue)}
+function persist(message){setNotice(write(key,tickets)?message:'Stockage indisponible. Les changements restent dans cet onglet.')}
+function go(page){if(!pages.some(p=>p[0]===page&&allowed(p)))return;state.reportCategory='';state.page=page;state.query=state.status=state.os=state.search=state.notice='';close();render()}
+function heading(title,description,action=''){return '<div class="heading"><div><h1>'+tr(title)+'</h1><p>'+tr(description)+'</p></div>'+action+'</div>'}
+function table(headers,rows){return '<div class="table"><table><thead><tr>'+headers.map(k=>'<th scope="col">'+tr(k)+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join(''):'<tr><td class="empty" colspan="'+headers.length+'">'+tr('Aucun résultat')+'</td></tr>')+'</tbody></table></div>'}
+function panel(title,body,action=''){return '<section class="panel"><div class="panel-head"><h2>'+tr(title)+'</h2>'+action+'</div>'+body+'</section>'}
+function charts(data=visibleTickets()){
+ const counts=Object.entries(statuses).map(([k,label],i)=>[label,data.filter(o=>o.status===k).length,['#3b82f6','#f59e0b','#a16207','#10b981','#64748b'][i]]);
+ const max=Math.max(1,...counts.map(x=>x[1]));
+ const bars='<div class="chart">'+counts.map(([name,n,color])=>'<div class="bar"><span>'+tr(name)+'</span><span class="track" aria-hidden="true"><i style="background:'+color+';width:'+n/max*100+'%"></i></span><b>'+n+'</b></div>').join('')+'</div>';
+ const distribution=cats.map((name,i)=>[name,data.filter(o=>o.category===name).length,['#2563eb','#0284c7','#475569','#93c5fd'][i]]);
+ let start=0;
+ const slices=distribution.filter(x=>x[1]).map(([,n,c])=>{const end=start+100*n/data.length, slice=c+' '+start+'% '+end+'%';start=end;return slice});
+ const donut='<div class="chart donut-area"><div class="donut" aria-hidden="true" style="background:'+(slices.length?'conic-gradient('+slices.join(',')+')':'#e2e8f0')+'"><b>'+data.length+'</b></div><ul class="legend">'+distribution.map(([name,n,color])=>'<li><i class="dot" aria-hidden="true" style="--dot:'+color+'"></i>'+tr(name)+'<b>'+n+'</b></li>').join('')+'</ul></div>';
+ return '<div class="charts">'+panel('Tickets par statut',bars)+panel('Tickets par catégorie',donut)+'</div>';
+}
+const ticketCols=['ID','Titre','Statut','Urgence','Demandeur','Technicien','Actif lié','Mis à jour'];
+const toTicketRows=rows=>rows.map(o=>['#'+o.id,link('ticket',titled(o),o.id),pill(o.status,statuses),pill(o.urg,urgency),e(o.person),o.tech?e(o.tech):tr('Non attribué'),o.asset?link('asset',o.asset,o.asset):tr('Aucun'),e(date(o.updated))]);
+function dashboard(){
+ const totals=[['Total des actifs',visibleAssets().length],['Tickets ouverts',visibleTickets().filter(o=>['new','progress','pending'].includes(o.status)).length],['En attente',visibleTickets().filter(o=>o.status==='pending').length],['Résolus',visibleTickets().filter(o=>o.status==='solved').length]];
+ return heading('Tableau de bord','État du parc et activité du centre de services.')+'<section class="cards">'+totals.map(([name,n])=>'<div class="kpi"><small>'+tr(name)+'</small><strong>'+n+'</strong></div>').join('')+'</section>'+charts()+
+ '<section class="case"><div><b>'+tr('Cas pratique · Panne réseau en Comptabilité')+'</b><p class="muted">'+tr('Consultez PC-COMPTA-04, puis créez et résolvez son ticket.')+'</p></div>'+(state.role==='self'?btn('new','Nouveau ticket','',true):btn('asset','Ouvrir PC-COMPTA-04','PC-COMPTA-04'))+'</section>'+
+ panel('Tickets récents',table(ticketCols,toTicketRows([...visibleTickets()].sort((a,b)=>b.updated.localeCompare(a.updated)||b.id-a.id).slice(0,4))),btn('go','Voir tous les tickets','Tickets'));
+}
+const normalize=value=>String(value??'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const matches=(value,query)=>normalize(value).includes(normalize(query.trim()));
+function rows(){
+ if(state.page==='Ordinateurs'){
+  const list=visibleAssets().filter(a=>(!state.status||state.status===a.status)&&(!state.os||state.os===a.os)&&matches([a.host,a.os,a.cpu,a.ram,a.serial,t(a.dept)].join(' '),state.query));
+  return [list.length,table(['Nom d’hôte','Système','Processeur','Mémoire','N° de série','Statut','Dernier inventaire'],list.map(a=>[link('asset',a.host,a.host),e(a.os),e(a.cpu),a.ram+' GB',e(a.serial),pill(a.status,condition),e(date(a.last))]))];
+ }
+ const list=visibleTickets().filter(o=>(!state.status||o.status===state.status)&&matches([o.id,titled(o),o.person,o.tech,o.asset,t(o.category)].join(' '),state.query)).sort((a,b)=>b.id-a.id);
+ return [list.length,table(ticketCols,toTicketRows(list))];
+}
+function listing(){
+ const isAsset=state.page==='Ordinateurs', label=isAsset?'Rechercher un ordinateur':'Rechercher un ticket',[count,markup]=rows();
+ const os=isAsset?'<select id="os" aria-label="'+tr('Système')+'">'+opt('',t('Tous les systèmes'),state.os)+[...new Set(visibleAssets().map(a=>a.os))].sort().map(x=>opt(x,x,state.os)).join('')+'</select>':'';
+ return heading(state.page,isAsset?'Inventaire des postes et serveurs.':'Créez, attribuez et résolvez les tickets.',isAsset?'':btn('new','Nouveau ticket','',true))+
+ '<section class="panel"><div class="toolbar"><input type="search" id="query" placeholder="'+tr(label)+'" aria-label="'+tr(label)+'" value="'+e(state.query)+'"><select id="status" aria-label="'+tr('Statut')+'">'+opt('',t('Tous les statuts'),state.status)+opts(isAsset?condition:statuses,state.status)+'</select>'+os+'<small id="count" role="status">'+count+' '+tr('résultat(s)')+'</small></div><div id="rows">'+markup+'</div></section>';
+}
+function readOnly(){
+ const configs={
+  Contrats:['Couverture de maintenance et de garantie.',['Titre','Fournisseur','Couverture','Échéance'],contracts.map(([name,company,cover,until],i)=>[link('contract',name,i),e(company),tr(cover),e(date(until))])],
+  Licences:['Licences acquises et utilisées.',['Produit','Achetées','Utilisées','Échéance'],[['Microsoft 365 Business Standard',45,39,'2027-09-30'],['Windows 11 Pro',32,27,''],['Adobe Acrobat Pro',8,6,'2027-03-12']].map(([title,bought,used,end])=>[e(title),bought,used,end?e(date(end)):'—'])],
+  Profils:['Droits des profils GLPI.',['Profil','Droits'],[['Super-Admin','Accès complet à l’administration et à la configuration.'],['Technician','Consulter le parc et traiter les tickets attribués.'],['Self-Service','Créer et suivre ses propres tickets.']].map(([name,rights])=>[name,tr(rights)])]
+ };
+ const [description,headers,data]=configs[state.page];return heading(state.page,description)+'<section class="panel">'+table(headers,data)+'</section>';
+}
+function updateList(){const [count,markup]=rows();$('#count').textContent=count+' '+t('résultat(s)');$('#rows').innerHTML=markup}
+function renderView(){
+ const p=state.page;
+ view.innerHTML=p==='Accueil'?dashboard():['Rapports','Statistiques'].includes(p)?reports():['Ordinateurs','Tickets'].includes(p)?listing():['Contrats','Licences','Profils'].includes(p)?readOnly():moduleView();
+ $('#notice').textContent=t(state.notice);
+}
+function render(){renderShell();renderView()}
+function show(title,body){modal.innerHTML='<div class="panel-head"><h2 id="modal-title">'+e(title)+'</h2>'+btn('close','Fermer')+'</div><div class="body"><p id="modal-notice" class="notice" role="status"></p>'+body+'</div>';if(!modal.open)modal.showModal()}
+function close(){state.ticket=null;if(modal.open)modal.close()}
+const specs=rows=>'<dl class="spec">'+rows.map(([label,value])=>'<div><dt>'+tr(label)+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+function assetDetail(host){
+ const a=assets.find(x=>x.host===host);if(!a||state.role==='self')return;
+ const linked=visibleTickets().filter(x=>x.asset===host);
+ const equipment=Object.entries(records).filter(([tab])=>deviceTabs.has(tab)).flatMap(([tab,entries])=>entries.filter(o=>o.asset===host).map(o=>({tab,...o})));
+ show(host,specs([['Statut',pill(a.status,condition)],['Service',tr(a.dept)],['N° de série',e(a.serial)],['Dernier inventaire',e(date(a.last))],['Contrat associé',a.contract===null?tr('Aucun'):link('contract',contracts[a.contract][0],a.contract)]])+
+ '<h3>'+tr('Composants')+'</h3>'+specs([['Système',e(a.os)],['Processeur',e(a.cpu)],['Mémoire',a.ram+' GB'],['Stockage',e(a.disk)],['Carte réseau',e(a.nic)]])+
+ (equipment.length?'<h3>'+tr('Équipements associés')+'</h3><ul>'+equipment.map(o=>'<li><button type="button" class="link" data-action="device" data-value="'+e(o.tab+'|'+o.id)+'">'+e(o.title)+'</button></li>').join('')+'</ul>':'')+'<h3>'+tr('Tickets liés')+'</h3>'+(linked.length?'<ul>'+linked.map(x=>'<li>'+link('ticket','#'+x.id+' '+titled(x),x.id)+'</li>').join('')+'</ul>':'<p class="muted">'+tr('Aucun ticket enregistré pour cet actif.')+'</p>')+'<div class="actions">'+btn('new','Créer un ticket lié',host,true)+'</div>');
+}
+function contractDetail(index){
+ const c=contracts[index];if(!c||state.role==='self')return;const linked=visibleAssets().filter(a=>a.contract===Number(index));
+ show(c[0],specs([['Fournisseur',e(c[1])],['Couverture',tr(c[2])],['Échéance',e(date(c[3]))]])+'<h3>'+tr('Parc')+'</h3><ul>'+linked.map(a=>'<li>'+link('asset',a.host,a.host)+'</li>').join('')+'</ul>');
+}
+const field=(label,control,wide=false)=>'<label'+(wide?' class="wide"':'')+'>'+tr(label)+control+'</label>';
+const input=(name,value='',limit=160)=>'<input required maxlength="'+limit+'" name="'+name+'" value="'+e(value)+'">';
+const select=(name,options)=>'<select name="'+name+'">'+options+'</select>';
+const area=(name,value='',required=false)=>'<textarea name="'+name+'" maxlength="2000"'+(required?' required':'')+'>'+e(value)+'</textarea>';
+const submit=label=>'<button class="btn primary">'+tr(label)+'</button>';
+function newTicket(host=''){
+ const demo=host==='PC-COMPTA-04'&&state.role!=='self';
+ show(t('Nouveau ticket'),'<form data-form="new"><div class="fields">'+field('Titre',input('subject',demo?t(caseSubject):''),true)+field('Catégorie',select('category',cats.map(k=>opt(k,t(k),'Réseau')).join('')))+field('Urgence',select('urg',opts(urgency,demo?'high':'normal')))+(state.role==='self'?'<input type="hidden" name="person" value="'+e(users[0])+'">':field('Demandeur',input('person',demo?users[0]:'',100)))+(state.role==='self'?'<input type="hidden" name="asset" value="">':field('Actif lié',select('asset',opt('',t('Aucun'),host)+visibleAssets().map(a=>opt(a.host,a.host,host)).join(''))))+field('Description',area('description',demo?t(caseDescription):''),true)+'</div><div class="actions">'+submit('Enregistrer')+btn('close','Annuler')+'</div></form>');
+}
+function ticketDetail(id){
+ const o=visibleTickets().find(x=>x.id===Number(id));if(!o)return;state.ticket=o.id;
+ const notes=o.notes.length?o.notes.map(n=>'<div class="log"><small>'+e(n.who)+' · '+e(date(n.when))+'</small>'+e(n.demo?t(n.body):n.body)+'</div>').join(''):'<p class="muted">'+tr('Aucun suivi enregistré.')+'</p>';
+ show('#'+o.id+' '+titled(o),'<p>'+e(o.demoDescription?t(o.description):o.description||t('Aucune description.'))+'</p>'+specs([['Catégorie',tr(o.category)],['Urgence',pill(o.urg,urgency)],['Demandeur',e(o.person)],['Actif lié',o.asset?link('asset',o.asset,o.asset):tr('Aucun')]])+
+ (state.role==='self'?'':'<form data-form="update"><div class="fields" style="margin-top:12px">'+field('Statut',select('status',opts(statuses,o.status)))+field('Technicien',select('tech',opt('',t('Non attribué'),o.tech)+[...new Set(techs)].map(x=>opt(x,x,o.tech)).join('')))+'</div><div class="actions">'+submit('Enregistrer')+'</div></form>')+
+ '<h3>'+tr('Suivi technicien')+'</h3>'+notes+(state.role==='self'?'':'<form data-form="note"><div class="fields">'+field('Suivi technicien',area('body','',true),true)+'</div><div class="actions">'+submit('Ajouter le suivi')+'</div></form>'));
+}
+function globalSearch(){
+ const result=$('#results'),q=state.search.trim();result.hidden=!q;if(!q)return;
+ const list=[...(state.role==='self'?[]:visibleAssets()).filter(a=>matches(a.host+' '+a.serial,q)).map(a=>['asset',a.host,a.host]),...visibleTickets().filter(o=>matches(o.id+' '+titled(o)+' '+o.asset,q)).map(o=>['ticket','#'+o.id+' '+titled(o),o.id]),...(state.role==='self'?[]:contracts).map((c,i)=>[c,i]).filter(([c])=>matches(c[0]+' '+c[1],q)).map(([c,i])=>['contract',c[0],i])].slice(0,8);
+ result.innerHTML=list.length?list.map(([action,label,value])=>'<button type="button" data-action="'+action+'" data-value="'+e(value)+'">'+e(label)+'</button>').join(''):'<p>'+tr('Aucun résultat')+'</p>';
+}
+const actions={go,asset:assetDetail,ticket:ticketDetail,contract:contractDetail,new:newTicket,close,device(value){const [tab,id]=value.split('|');go(tab);editRecord(id)},record:editRecord,recordEdit:id=>editRecord(id,true),exportReport,
+ menu(){state.mini=!state.mini;$('#shell').classList.toggle('mini',state.mini);$('[data-action="menu"]').setAttribute('aria-expanded',String(!state.mini))},
+ reset(){if(confirm(t('Restaurer les données de démonstration ?'))){tickets=seedTickets();records=seedModules();write(moduleKey,records);state.query=state.status=state.os=state.search='';persist('Données restaurées.');render()}}
+};
+document.addEventListener('click',event=>{
+ const b=event.target.closest('[data-action]');if(b){actions[b.dataset.action]?.(b.dataset.value);if(b.closest('#results')){state.search='';$('#global').value='';globalSearch()}}
+ else if(!event.target.closest('.search'))$('#results').hidden=true;
+});
+document.addEventListener('input',event=>{const {id,value}=event.target;if(id==='query'){state.query=value;updateList()}if(id==='global'){state.search=value;globalSearch()}if(id==='module-query'){state.query=value;$('#module-rows').innerHTML=moduleRows()}});
+document.addEventListener('keydown',event=>{if(event.target.id!=='global')return;if(event.key==='Escape'){state.search=event.target.value='';globalSearch()}if(event.key==='Enter'&&!$('#results').hidden){event.preventDefault();$('#results button')?.click()}});
+document.addEventListener('change',event=>{
+ const {id,value}=event.target;
+ if(id==='profile'){state.role=value;go('Accueil');$('#profile').focus();return}
+ if(id==='report-status'||id==='report-cat'){state[id==='report-status'?'status':'reportCategory']=value;renderView();$('#'+id).focus();return}
+ if(id==='status'||id==='os'){state[id]=value;updateList()}
+ if(id==='language'){state.lang=value;write(langKey,value);render();$('#language').focus()}
+ if(id==='entity'){state.entity=value;state.os='';state.search='';$('#global').value='';globalSearch();renderView()}
+});
+modal.addEventListener('cancel',()=>{state.ticket=null});
+modal.addEventListener('submit',event=>{
+ event.preventDefault();const form=event.target.dataset.form,v=Object.fromEntries(new FormData(event.target));
+ if(form==='record'){saveRecord(event,v);return}
+ if(form==='new'){
+  const rawTitle=v.subject.trim(),person=v.person.trim();if(!rawTitle||!person){$('#modal-notice').textContent=t('Renseignez le titre et le demandeur.');return}
+  const demo=v.asset==='PC-COMPTA-04'&&rawTitle===t(caseSubject),demoDescription=demo&&v.description.trim()===t(caseDescription);
+  const o={id:Math.max(147,...tickets.map(x=>x.id))+1,title:demo?caseSubject:rawTitle,person,category:v.category,urg:v.urg,asset:v.asset,description:demoDescription?caseDescription:v.description.trim(),demo,demoDescription,tech:'',status:'new',notes:[],updated:now()};
+  tickets.push(o);persist('Ticket créé.');renderView();ticketDetail(o.id);$('#modal-notice').textContent=t(state.notice);return;
+ }
+ const o=visibleTickets().find(x=>x.id===state.ticket);if(!o||state.role==='self')return;
+ if(form==='update'){o.status=v.status;o.tech=v.tech;o.updated=now();persist('Ticket mis à jour.')}
+ if(form==='note'){const body=v.body.trim();if(!body){$('#modal-notice').textContent=t('Saisissez un suivi.');return}o.notes.push({body,who:o.tech||'ILYASS SLIMANI',when:now()});o.updated=now();persist('Suivi ajouté.')}
+ renderView();ticketDetail(o.id);$('#modal-notice').textContent=t(state.notice);
+});
+const roleLabels={admin:'Super-Admin',tech:'Technician',self:'Self-Service'};
+const modules=[
+ ['Parc','pc','Moniteurs|Imprimantes|Logiciels|Équipements réseau|Périphériques|Téléphones|Consommables|Cartouches|Baies|Câbles|Inventaire'],
+ ['Assistance','ticket','Problèmes|Changements|Planning|Statistiques|Tickets récurrents|Formulaires'],
+ ['Gestion','file','Contacts|Fournisseurs|Budgets|Documents|Certificats|Domaines|Bases de données'],
+ ['Outils','chart','Base de connaissances|Réservations|Projets|Notes|Flux RSS'],
+ ['Administration','shield','Utilisateurs|Groupes|Entités|Règles|Dictionnaires|Journaux'],
+ ['Configuration','shield','Notifications|Collecteurs|Actions automatiques|Authentification|Plugins|SLA|Intitulés']
+];
+const otherPages=modules.flatMap(([g,i,names])=>names.split('|').map(n=>[n,g,i]));
+const allowed=p=>state.role==='admin'||(state.role==='tech'&&!['Administration','Configuration'].includes(p[1])&&p[0]!=='Profils')||(state.role==='self'&&['Accueil','Tickets','Base de connaissances','Réservations','Formulaires'].includes(p[0]));
+const catalog={
+'Moniteurs':[
+ ['Dell P2422H · Comptabilité','INV-MON-004 · Dell P2422H, 24″ FHD, DisplayPort. Bureau C04. Affecté à Salma Bennani. Vérification du signal et de l’alimentation effectuée.','active','PC-COMPTA-04',140],
+ ['HP E24 G5 · Secrétariat','INV-MON-009 · HP E24 G5, 24″ FHD, HDMI/DisplayPort. Accueil administratif. Connecté au poste PC-SEC-03.','active','PC-SEC-03',142],
+ ['Lenovo ThinkVision T24i · Salle réseau','INV-MON-013 · Lenovo T24i, 24″ FHD, DisplayPort. Écran de réserve, câble inclus.','active','PC-LAB-12']],
+'Imprimantes':[
+ ['HP LaserJet Pro · IMP-204','INV-IMP-204 · HP LaserJet Pro M404dn, A4 recto verso, Ethernet. IP 192.168.20.42. Bureau Comptabilité. Toner HP 59A à 62 %.','active','PC-COMPTA-04'],
+ ['Epson EcoTank · Pédagogie','INV-IMP-208 · Epson ET-4850, couleur A4, Wi-Fi et Ethernet. Salle des formateurs. Réservoir noir à 78 %.','active','LT-PEDA-08'],
+ ['Brother HL-L5100DN · Secrétariat','INV-IMP-211 · Brother HL-L5100DN, A4 monochrome, Ethernet. IP 192.168.30.46. Remplacement du tambour planifié.','pending','PC-SEC-01']],
+'Logiciels':[
+ ['Microsoft 365 Apps','Microsoft 365 Apps pour entreprise. Version 2410, canal mensuel. Affectation par compte nominatif. 39 licences utilisées sur 45.','active','PC-COMPTA-04'],
+ ['Adobe Acrobat Reader','Adobe Reader 64 bits. Installé sur les postes du Secrétariat pour consulter les dossiers PDF.','active','PC-SEC-01',144],
+ ['GLPI Agent','Agent d’inventaire. Remontée planifiée à 09 h. Actifs matériels et logiciels collectés sur le périmètre ISTA Casablanca.','active','SRV-GLPI-01']],
+'Équipements réseau':[
+ ['SW-COMPTA-01 · Cisco Catalyst','Cisco Catalyst 9200L, 24 ports Gigabit. IP de gestion 192.168.20.2, VLAN 20 Comptabilité. Port Gi1/0/04 relié au poste de Salma.','active','PC-COMPTA-04'],
+ ['AP-LAB-02 · Aruba','Aruba AP-505 Wi-Fi 6, PoE. Salle réseau. Ticket #147 ouvert pour déconnexions intermittentes.','pending','PC-LAB-11',147],
+ ['SW-SRV-01 · Aruba CX','Aruba CX 6100, 24 ports Gigabit et 4 uplinks SFP+. Salle serveur. VLAN 40. Contrôle des ports en cours.','pending','SRV-FIC-01',141]],
+'Périphériques':[
+ ['Station d’accueil Dell WD19','INV-PER-018 · Dell WD19, USB-C 130 W. Affectée à Salma Bennani. Alimente le portable et l’écran via DisplayPort.','active','PC-COMPTA-04'],
+ ['Clavier Logitech K120','INV-PER-029 · Clavier USB AZERTY, affecté à un poste d’accueil en Secrétariat.','active','PC-SEC-01'],
+ ['Lecteur Zebra DS2208','INV-PER-034 · Lecteur de codes-barres USB, utilisé pour les étiquettes d’inventaire du support.','active','LT-IT-03']],
+'Téléphones':[
+ ['Cisco IP Phone 8841','INV-TEL-017 · Téléphone PoE, extension 204, VLAN voix 60. Installé au bureau Comptabilité C04.','active','PC-COMPTA-04'],
+ ['Yealink T43U · Accueil','INV-TEL-021 · Téléphone SIP, extension 101, alimentation PoE. Affecté au Secrétariat.','active','PC-SEC-01']],
+'Consommables':[
+ ['Papier A4 · Stock central','Référence PAP-A4-80. 24 ramettes de 500 feuilles disponibles. Seuil de réapprovisionnement : 8 ramettes.'],
+ ['Étiquettes inventaire · 50 × 25 mm','Référence INV-ETQ-50. 12 rouleaux disponibles au support. Seuil de commande : 4 rouleaux.']],
+'Cartouches':[
+ ['Toner HP 148A','Stock central. 4 cartouches scellées pour le parc HP LaserJet Pro 4002. Seuil de réapprovisionnement : 2.'],
+ ['Toner HP 59A · IMP-204','Référence CF259A pour LaserJet Pro M404dn. 2 cartouches en réserve pour l’imprimante Comptabilité.','active','PC-COMPTA-04']],
+'Baies':[
+ ['Baie réseau principale · Salle serveur','BAIE-SRV-01, 42U, salle serveur S01. Contient les serveurs GLPI et fichiers, le panneau de brassage et le commutateur serveur.','active','SRV-GLPI-01'],
+ ['Baie secondaire · Comptabilité','BAIE-CPT-01, 12U, local technique C02. Contient SW-COMPTA-01 et le brassage du VLAN 20.','active','PC-COMPTA-04']],
+'Câbles':[
+ ['Câble Ethernet Cat 6 · Comptabilité','CAB-CPT-004, Cat 6, 3 m. Relie la prise C04 au poste PC-COMPTA-04. Câble de remplacement disponible au support.','active','PC-COMPTA-04'],
+ ['Jarretière fibre LC-LC · Salle serveur','CAB-SRV-007, fibre OM4, 2 m. Uplink entre SW-SRV-01 et le cœur de réseau.','active','SRV-FIC-01']],
+'Inventaire':[
+ ['Remontée du poste PC-COMPTA-04','Collecte GLPI Agent du 02/12/2026 à 09 h 13. Windows 11 Pro, Core i5-12500, 16 Go et SSD 512 Go. Les données sont visibles dans Parc > Ordinateurs.','active','PC-COMPTA-04'],
+ ['Remontée du serveur SRV-FIC-01','Collecte du 02/12/2026 à 07 h 22. Windows Server 2022, 32 Go et stockage RAID 1.','active','SRV-FIC-01',141]],
+'Problèmes':[
+ ['Coupures Ethernet récurrentes en Comptabilité','PRB-022. Plusieurs déconnexions sur le VLAN 20. Comparer la prise C04, le câble et le port du commutateur pour identifier la cause.','pending','PC-COMPTA-04',140],
+ ['Déconnexions Wi-Fi en salle réseau','PRB-023. Vérifier séparément la couverture radio, la charge de l’AP et le port PoE. Ticket #147 en cours.','pending','PC-LAB-11',147]],
+'Changements':[
+ ['Remplacement du commutateur SW-COMPTA-01','CHG-015. Prévu le 05/12 de 18 h à 19 h. Sauvegarder la configuration, remplacer le commutateur, vérifier VLAN 20 et prévoir le retour arrière.','pending','PC-COMPTA-04'],
+ ['Mise à jour du serveur GLPI','CHG-016. Fenêtre proposée le 08/12 à 18 h. Sauvegarder la base et les fichiers, tester l’accès Web et vérifier la remontée d’inventaire.','pending','SRV-GLPI-01']],
+'Planning':[
+ ['Inspection des prises réseau · Comptabilité','03/12/2026, 09 h à 09 h 30. ILYASS SLIMANI inspecte la prise C04 et réalise un test avec un câble de réserve.','pending','PC-COMPTA-04'],
+ ['Vérification Wi-Fi · Salle réseau','03/12/2026, 10 h à 10 h 30. MAMOUR NASROALLAH vérifie le point d’accès Aruba et le port PoE.','pending','PC-LAB-11',147]],
+'Tickets récurrents':[
+ ['Contrôle mensuel des sauvegardes','Le premier lundi de chaque mois à 09 h. Responsable : ILYASS SLIMANI. Vérifier le journal de sauvegarde et tester une restauration.','active','SRV-FIC-01'],
+ ['Contrôle du stock d’impression','Le premier jour ouvré du mois. Responsable : MAMOUR NASROALLAH. Vérifier papier, toner et seuils de commande.']],
+'Formulaires':[
+ ['Signaler un incident réseau','Choisir le poste touché et préciser les symptômes, l’heure de début et les services inaccessibles. Cliquez sur Nouveau ticket pour ouvrir le scénario.','active','PC-COMPTA-04'],
+ ['Demander un nouvel équipement','Indiquer le service, le type de matériel, le besoin et la date souhaitée. Le support qualifie la demande avant attribution.']],
+'Contacts':[
+ ['Support Dell Maroc','Contact maintenance pour les postes Dell. Préparer le numéro de série et ouvrir le dossier depuis le portail fournisseur.'],
+ ['Support réseau Datacomm','Contact pour le matériel réseau. Indiquer le site, le modèle et le port touché dans la demande.']],
+'Fournisseurs':[
+ ['Dell Technologies Maroc','Postes, écrans et contrat Dell ProSupport. Maintenance sur site jusqu’au 30/09/2027 dans l’exemple.'],
+ ['Datacomm Maroc','Fourniture et maintenance du réseau de campus. Périmètre : commutateurs, points d’accès et câblage.']],
+'Budgets':[
+ ['Renouvellement du parc · 2027','Budget prévisionnel : 120 000 MAD. 45 000 MAD engagés pour les nouveaux postes, 75 000 MAD disponibles.'],
+ ['Maintenance réseau · 2027','Budget prévisionnel : 28 000 MAD. 12 000 MAD engagés pour le contrat campus et les pièces de rechange.']],
+'Documents':[
+ ['Procédure de diagnostic réseau','Vérifier le voyant de lien et le câble. Contrôler DHCP et passerelle. Tester ensuite l’accès à l’application métier.','active','PC-COMPTA-04'],
+ ['Bon de livraison PC-COMPTA-04','BL-2026-048. Dell OptiPlex, numéro de série DL-CPT-04-9R2K. Réception par le support et affectation au bureau C04.','active','PC-COMPTA-04']],
+'Certificats':[
+ ['TLS · intranet.ista.example','Certificat TLS fictif pour l’intranet. Échéance : 30/09/2027. Responsable : support informatique.'],
+ ['TLS · glpi.ista.example','Certificat TLS fictif pour le centre de services. Échéance : 15/10/2027.','active','SRV-GLPI-01']],
+'Domaines':[
+ ['ista.example','Domaine fictif utilisé pour la démonstration. Renouvellement de référence au 30/09/2027.'],
+ ['intranet.ista.example','Sous-domaine applicatif de démonstration. Propriétaire : administration du campus.']],
+'Bases de données':[
+ ['Base GLPI · MariaDB','MariaDB 10.11, base glpidb, hôte SRV-GLPI-01. Sauvegarde quotidienne à 02 h et rétention de sept jours dans le scénario.','active','SRV-GLPI-01'],
+ ['Base Comptabilité · PostgreSQL','PostgreSQL 16, base compta_ista. Les utilisateurs y accèdent via l’application comptable.','active','PC-COMPTA-04']],
+'Base de connaissances':[
+ ['Diagnostiquer une perte de connexion Ethernet','Vérifier les voyants du port, essayer un câble fonctionnel, relever l’adresse IP et tester l’accès à l’application.'],
+ ['Réinitialiser un mot de passe','Vérifier l’identité du demandeur puis appliquer la procédure interne. Inviter l’utilisateur à tester l’ouverture de session.','active',null,143]],
+'Réservations':[
+ ['Vidéoprojecteur · Salle 2','Réservation pour le 03/12/2026 de 10 h à 11 h. Demandeur : Salma Bennani. Retrait du matériel au support à 09 h 45.'],
+ ['Portable de prêt · Support','Réservation pour le 04/12/2026 de 08 h à 16 h. Retour demandé avant 16 h 30.','pending','PC-RES-01']],
+'Projets':[
+ ['Renouvellement du parc Comptabilité','Chef de projet : ILYASS SLIMANI. Étapes : relevé du parc, validation du budget, déploiement et recette.','active','PC-COMPTA-04'],
+ ['Réorganisation de la salle réseau','Pilote : MAMOUR NASROALLAH. Cartographier les ports et étiqueter les câbles avant la maintenance.','pending','PC-LAB-11']],
+'Notes':[
+ ['Vérifier les câbles de rechange','Deux câbles Cat 6 de 3 m sont disponibles en réserve. En prélever un pour le bureau C04 et mettre le stock à jour.','active','PC-COMPTA-04'],
+ ['Préparer la présentation GLPI','Ouvrir le parc, créer le ticket Comptabilité et vérifier que le passage à Résolu apparaît dans les rapports.','active','PC-COMPTA-04']],
+'Flux RSS':[
+ ['Actualités GLPI','Source de référence : glpi-project.org. Exemple d’abonnement aux annonces du projet. Aucun flux réseau chargé pendant la démonstration.'],
+ ['Suivi du support campus','Flux fictif pour illustrer le suivi des annonces internes de maintenance.']],
+'Utilisateurs':[
+ ['ILYASS SLIMANI','Compte de démonstration. Profil Super-Admin et Technician. Équipe Support informatique.'],
+ ['MAMOUR NASROALLAH','Compte de démonstration. Profil Technician. Équipe Support informatique.'],
+ ['Salma Bennani','Compte de démonstration. Profil Self-Service. Service Comptabilité.','active','PC-COMPTA-04']],
+'Groupes':[
+ ['Support informatique','ILYASS SLIMANI et MAMOUR NASROALLAH. Groupe de traitement des tickets matériels et réseau.'],
+ ['Comptabilité','Salma Bennani et les utilisateurs du service comptable. Périmètre du VLAN 20.']],
+'Entités':[
+ ['Entité racine','Périmètre parent. Regroupe l’administration centrale et l’entité ISTA Casablanca.'],
+ ['ISTA Casablanca','Périmètre enfant. Contient les postes du campus, les tickets du service et les contrats de démonstration.']],
+'Règles':[
+ ['Attribuer les incidents réseau au support','Critère : catégorie Réseau. Action illustrée : affecter le ticket au groupe Support informatique.'],
+ ['Classer les postes Comptabilité','Critère : nom d’hôte commençant par PC-COMPTA. Action illustrée : affecter le service Comptabilité.','active','PC-COMPTA-04']],
+'Dictionnaires':[
+ ['Normaliser les noms de fabricants','Exemple : remplacer Dell Inc. et DELL par le fabricant Dell lors du classement du parc.'],
+ ['Normaliser Windows 11 Pro','Exemple : regrouper Windows 11 Professional et Windows 11 Pro sous une même appellation.']],
+'Journaux':[
+ ['Historique de démonstration','02/12/2026 à 09 h 13. Événement illustré : réception de la remontée d’inventaire de PC-COMPTA-04.','active','PC-COMPTA-04'],
+ ['Résolution du ticket #144','02/12/2026 à 09 h 36. Lecteur PDF installé et ouverture d’un document de test validée.','active','PC-SEC-01',144]],
+'Notifications':[
+ ['Ticket créé','Événement illustré : création d’un ticket. Destinataires : demandeur et groupe Support informatique. Aucun e-mail envoyé.'],
+ ['Ticket résolu','Événement illustré : passage à Résolu. Destinataire : demandeur. Le message contient le numéro du ticket et le suivi.']],
+'Collecteurs':[
+ ['Boîte de support · support@ista.example','Collecteur fictif IMAP sur port 993. Dossier : INBOX. La conversion d’un e-mail en ticket est représentée par cette fiche.'],
+ ['Boîte de test · helpdesk-test@ista.example','Collecteur de test fictif archivé. Aucun accès à une boîte réelle.','closed']],
+'Actions automatiques':[
+ ['Vérification de la file de notifications','Tâche planifiée à titre d’exemple toutes les 5 minutes. Type : traitement de la file de notifications.'],
+ ['Contrôle des tickets récurrents','Exécution quotidienne à 08 h dans le scénario. Crée les tickets récurrents arrivés à échéance dans un vrai GLPI.']],
+'Authentification':[
+ ['Annuaire LDAP de démonstration','Annuaire fictif ldaps.ista.example:636. Recherche illustrée sous ou=People,dc=ista,dc=example. Aucune connexion à un annuaire.'],
+ ['Comptes locaux de démonstration','Le sélecteur de profil illustre les droits. Les trois profils de l’atelier ne nécessitent aucun mot de passe.']],
+'Plugins':[
+ ['GLPI Inventory','Plugin illustré pour les tâches d’inventaire complémentaires. Les remontées de cet atelier utilisent des données préchargées.'],
+ ['FusionInventory · historique','Ancien plugin présenté à titre historique. Le scénario s’appuie sur GLPI Agent et GLPI Inventory.','closed']],
+'SLA':[
+ ['Incident réseau · Résolution sous 4 h ouvrées','Objectif de résolution simulé : 4 heures ouvrées, du lundi au vendredi. Les rapports de l’atelier ne calculent pas le respect du SLA.','active','PC-COMPTA-04'],
+ ['Demande standard · Prise en charge sous 1 jour','Objectif simulé : première prise en charge dans un jour ouvré. Exemple : installation d’un lecteur PDF.','active','PC-SEC-01',144]],
+'Intitulés':[
+ ['Catégories de tickets · Réseau, Logiciel, Matériel','Catégories proposées dans le formulaire ticket : Réseau, Logiciel, Matériel et Compte et accès.'],
+ ['Lieux · Campus ISTA Casablanca','Bureau C04, Secrétariat, Salle réseau, Salle serveur S01 et Stock central.']]
+};
+const moduleKey='glpi-enterprise-modules-v1';
+const seedModules=()=>Object.fromEntries(Object.entries(catalog).map(([tab,rows])=>[tab,rows.map(([title,detail,status='active',asset=null,ticket=null],i)=>({id:i+1,title,detail,status,asset,ticket}))]));
+function populateModules(saved){
+ const baseline=seedModules();
+ for(const [tab,defaults] of Object.entries(baseline)){
+  const list=saved[tab]??=[];
+  for(const row of defaults){
+   const existing=list.find(x=>x.title===row.title);
+   if(existing){
+    if(!existing.detail?.trim()){existing.detail=row.detail;existing.status=row.status;}
+    existing.asset??=row.asset;existing.ticket??=row.ticket;
+   }else list.push({...row,id:Math.max(0,...list.map(x=>x.id))+1});
+  }
+ }
+ return saved;
+}
+let records=populateModules(read(moduleKey,{}));
+
+const moduleStatuses={active:'Actif',pending:'En attente',closed:'Archivé'};
+const moreLabels=`Moniteurs|Monitors|الشاشات
+Imprimantes|Printers|الطابعات
+Logiciels|Software|البرمجيات
+Équipements réseau|Network devices|معدات الشبكة
+Périphériques|Peripherals|الأجهزة الطرفية
+Téléphones|Phones|الهواتف
+Consommables|Consumables|المواد الاستهلاكية
+Cartouches|Cartridges|خراطيش الحبر
+Baies|Racks|رفوف المعدات
+Câbles|Cables|الكابلات
+Inventaire|Inventory|الجرد
+Problèmes|Problems|المشكلات
+Changements|Changes|التغييرات
+Planning|Planning|الجدولة
+Statistiques|Statistics|الإحصاءات
+Tickets récurrents|Recurring tickets|التذاكر المتكررة
+Formulaires|Forms|النماذج
+Contacts|Contacts|جهات الاتصال
+Fournisseurs|Suppliers|الموردون
+Budgets|Budgets|الميزانيات
+Documents|Documents|المستندات
+Certificats|Certificates|الشهادات
+Domaines|Domains|النطاقات
+Bases de données|Databases|قواعد البيانات
+Base de connaissances|Knowledge base|قاعدة المعرفة
+Réservations|Reservations|الحجوزات
+Projets|Projects|المشاريع
+Notes|Notes|الملاحظات
+Flux RSS|RSS feeds|خلاصات RSS
+Utilisateurs|Users|المستخدمون
+Groupes|Groups|المجموعات
+Entités|Entities|الكيانات
+Règles|Rules|القواعد
+Dictionnaires|Dictionaries|القواميس
+Journaux|Logs|السجلات
+Configuration|Setup|الإعدادات
+Notifications|Notifications|الإشعارات
+Collecteurs|Mail collectors|مستقبلات البريد
+Actions automatiques|Automatic actions|المهام الآلية
+Authentification|Authentication|المصادقة
+Plugins|Plugins|الإضافات
+SLA|SLAs|اتفاقيات مستوى الخدمة
+Intitulés|Dropdowns|القوائم المنسدلة
+Changer de profil|Switch profile|تغيير الدور
+Simulation de configuration|Simulated configuration|إعدادات تجريبية
+Consultez les fiches du module.|Browse the records in this module.|استعرض سجلات هذه الوحدة.
+Nouvelle fiche|New record|سجل جديد
+Rechercher une fiche|Search records|البحث عن سجل
+Modifier|Edit|تعديل
+Actif|Active|نشط
+Archivé|Archived|مؤرشف
+Fiche enregistrée.|Record saved.|تم حفظ السجل.
+Intitulé requis.|A name is required.|العنوان مطلوب.
+Exporter les tickets en CSV|Export tickets to CSV|تصدير التذاكر بصيغة CSV
+Comment lire les rapports|How to read the reports|كيفية قراءة التقارير
+Tickets ouverts = Nouveau + En cours + En attente. Les tickets résolus et clos sont comptés séparément.|Open tickets = New + In progress + Pending. Solved and closed tickets are counted separately.|التذاكر المفتوحة = الجديدة + قيد المعالجة + قيد الانتظار. تُحسب المحلولة والمغلقة بشكل منفصل.
+Statuts : une barre par état actuel du ticket. Les chiffres reflètent le périmètre et les filtres sélectionnés.|Statuses: one bar per current ticket status. Counts reflect the selected scope and filters.|الحالات: شريط لكل حالة حالية. الأعداد تخص النطاق والمرشحات المحددة.
+Catégories : l’anneau répartit les tickets entre Réseau, Logiciel, Matériel et Compte et accès.|Categories: the chart splits tickets into Network, Software, Hardware and Accounts and access.|الفئات: يوزّع المخطط التذاكر بين الشبكة والبرمجيات والأجهزة والحسابات والوصول.
+Les chiffres se mettent à jour après création ou changement de statut. L’export CSV contient les tickets du rapport.|Counts update after ticket creation or a status change. The CSV contains the tickets in this report.|تتحدّث الأعداد بعد الإنشاء أو تغيير الحالة. يتضمن ملف CSV تذاكر التقرير.
+Exemple : le ticket PC-COMPTA-04 passe de « En cours » à « Résolu ». Le premier compteur baisse de 1 et le second augmente de 1.|Example: PC-COMPTA-04 moves from In progress to Solved. The first count drops by one and the second rises by one.|مثال: تنتقل تذكرة PC-COMPTA-04 من قيد المعالجة إلى تم الحل. ينخفض العداد الأول بواحد ويزداد الثاني بواحد.
+Le rapport présente l’état actuel des tickets. Il ne calcule ni délais SLA ni tendances historiques.|This report shows current ticket states. It does not calculate SLA deadlines or historical trends.|يعرض التقرير الحالة الحالية للتذاكر. لا يحسب آجال SLA أو الاتجاهات التاريخية.
+Toutes les catégories|All categories|جميع الفئات`;
+for(const line of moreLabels.split('\n')){const p=line.split('|');if(!translations.has(p[0]))translations.set(p[0],p)}
+const canEditModule=()=>state.role==='admin'||(state.role==='tech'&&allowed(pages.find(x=>x[0]===state.page)))||(state.role==='self'&&state.page==='Réservations');
+function moduleRows(){
+ const data=(records[state.page]||[]).filter(o=>matches(o.title+' '+o.detail,state.query));
+ return table(['ID','Titre','Statut'],data.map(o=>[o.id,link('record',o.title,o.id),pill(o.status,moduleStatuses)]));
+}
+function moduleView(){
+ return heading(state.page,pages.find(x=>x[0]===state.page)[1]==='Configuration'?'Simulation de configuration':'Consultez les fiches du module.',canEditModule()?btn('record','Nouvelle fiche','',true):'')+'<section class="panel"><div class="toolbar"><input type="search" id="module-query" aria-label="'+tr('Rechercher une fiche')+'" placeholder="'+tr('Rechercher une fiche')+'" value="'+e(state.query)+'"></div><div id="module-rows">'+moduleRows()+'</div></section>';
+}
+function editRecord(id,edit=false){
+ const item=(records[state.page]||[]).find(x=>x.id===Number(id));if(!item&&!canEditModule())return;
+ if(item&&!edit){
+  const relatedTicket=visibleTickets().find(o=>o.id===item.ticket);
+  const details=[['Statut',pill(item.status,moduleStatuses)],['Description',e(item.detail||t('Aucune description.'))]];
+  if(item.asset&&state.role!=='self'&&visibleAssets().some(a=>a.host===item.asset))details.push(['Actif lié',link('asset',item.asset,item.asset)]);
+  if(relatedTicket)details.push(['Tickets liés',link('ticket','#'+relatedTicket.id+' '+titled(relatedTicket),relatedTicket.id)]);
+  show(item.title,specs(details)+'<div class="actions">'+(canEditModule()?btn('recordEdit','Modifier',id):'')+(state.page==='Formulaires'?btn('new','Nouveau ticket',item.id===1?'PC-COMPTA-04':'',true):'')+'</div>');
+  return;
+ }
+ if(!canEditModule())return;
+ show(t(item?'Modifier':'Nouvelle fiche'),'<form data-form="record" data-id="'+e(id)+'"><div class="fields">'+field('Titre',input('subject',item?.title||''),true)+field('Statut',select('status',opts(moduleStatuses,item?.status||'active')))+field('Description',area('detail',item?.detail||''),true)+'</div><div class="actions">'+submit('Enregistrer')+btn('close','Annuler')+'</div></form>');
+}
+function saveRecord(event,values){
+ if(!canEditModule())return;
+ const title=values.subject.trim();if(!title){$('#modal-notice').textContent=t('Intitulé requis.');return}
+ const list=records[state.page]??=[], item=list.find(x=>x.id===Number(event.target.dataset.id));
+ const changes={title,status:values.status,detail:values.detail.trim()};
+ if(item)Object.assign(item,changes);else list.push({id:Math.max(0,...list.map(x=>x.id))+1,...changes});
+ setNotice(write(moduleKey,records)?'Fiche enregistrée.':'Stockage indisponible. Les changements restent dans cet onglet.');close();renderView();
+}
+const reportCopy=['Tickets ouverts = Nouveau + En cours + En attente. Les tickets résolus et clos sont comptés séparément.','Statuts : une barre par état actuel du ticket. Les chiffres reflètent le périmètre et les filtres sélectionnés.','Catégories : l’anneau répartit les tickets entre Réseau, Logiciel, Matériel et Compte et accès.','Exemple : le ticket PC-COMPTA-04 passe de « En cours » à « Résolu ». Le premier compteur baisse de 1 et le second augmente de 1.','Les chiffres se mettent à jour après création ou changement de statut. L’export CSV contient les tickets du rapport.','Le rapport présente l’état actuel des tickets. Il ne calcule ni délais SLA ni tendances historiques.'];
+function reportData(){return visibleTickets().filter(x=>(!state.status||x.status===state.status)&&(!state.reportCategory||x.category===state.reportCategory))}
+function reports(){
+ const data=reportData();
+ return heading(state.page,'Les graphiques reflètent le statut actuel des tickets.',btn('exportReport','Exporter les tickets en CSV','',true))+
+ '<section class="panel" style="margin-bottom:14px"><div class="toolbar"><select id="report-status" aria-label="'+tr('Statut')+'">'+opt('',t('Tous les statuts'),state.status)+opts(statuses,state.status)+'</select><select id="report-cat" aria-label="'+tr('Catégorie')+'">'+opt('',t('Toutes les catégories'),state.reportCategory)+cats.map(x=>opt(x,t(x),state.reportCategory)).join('')+'</select><small>'+data.length+' '+tr('résultat(s)')+'</small></div></section>'+
+ charts(data)+panel('Comment lire les rapports','<ul class="report-help">'+reportCopy.map(x=>'<li>'+tr(x)+'</li>').join('')+'</ul>');
+}
+function exportReport(){
+ const cell=v=>{const raw=String(v??'');return '"'+(/^[=+@\-\t\r]/.test(raw)?"'"+raw:raw).replace(/"/g,'""')+'"'};
+ const lines=[['ID','Titre','Statut','Catégorie','Urgence','Demandeur','Technicien','Actif lié','Mis à jour'].map(t),...reportData().map(o=>[o.id,titled(o),t(statuses[o.status]),t(o.category),t(urgency[o.urg]),o.person,o.tech,o.asset,o.updated])];
+ const url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='GLPI-rapport.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const deviceTabs=new Set(['Moniteurs','Imprimantes','Équipements réseau','Périphériques','Téléphones','Baies','Câbles']);
+translations.set('Équipements associés',['Équipements associés','Associated devices','الأجهزة المرتبطة']);
+translations.set('Aucun ticket enregistré pour cet actif.',['Aucun ticket enregistré pour cet actif.','No tickets are recorded for this asset.','لا توجد تذاكر مسجلة لهذا الأصل.']);
+
+
+pages.push(...otherPages);
+function renderMenus(){
+ const item=([p,g,i])=>'<button type="button" data-action="go" data-value="'+e(p)+'" title="'+tr(p)+'" aria-label="'+tr(p)+'"'+(p===state.page?' aria-current="page"':'')+'>'+icon(i)+'<span class="label">'+tr(p)+'</span></button>';
+ const visible=pages.filter(allowed);
+ return item(pages[0])+modules.map(([g,i])=>{const list=visible.filter(p=>p[1]===g);return list.length?'<details'+(list.some(p=>p[0]===state.page)||state.page==='Accueil'?' open':'')+'><summary title="'+tr(g)+'">'+icon(i)+' <span>'+tr(g)+'</span></summary>'+list.map(item).join('')+'</details>':''}).join('');
+}
+
+render();
+</script></body></html>
